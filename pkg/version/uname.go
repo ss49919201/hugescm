@@ -1,7 +1,5 @@
 package version
 
-import "sync"
-
 type SystemInfo struct {
 	Name      string `json:"name"`
 	Node      string `json:"node"`
@@ -14,5 +12,5 @@ type SystemInfo struct {
 }
 
 func Uname() (*SystemInfo, error) {
-	return sync.OnceValues(GetSystemInfo)()
+	return GetSystemInfo()
 }
